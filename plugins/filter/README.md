@@ -207,7 +207,7 @@ You can test these filters using ansible-playbook:
 The filters are implemented in Python and follow Ansible's filter plugin
 conventions:
 
-- **Location:** `plugins/filter/fleet_filters.py` (`fleet_transform_targets`, `to_camel_case`) and `plugins/filter/apt_filters.py` (`apt_version_pin`)
+- **Location:** `plugins/filter/fleet_filters.py` (`fleet_transform_targets`), `plugins/filter/to_camel_case.py` (`to_camel_case`) and `plugins/filter/apt_filters.py` (`apt_version_pin`)
 - **Documentation:** DOCUMENTATION, EXAMPLES, and RETURN sections in the Python module
 - **Python Version:** Compatible with Python 3.6+
 - **Dependencies:** No external dependencies required
