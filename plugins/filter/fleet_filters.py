@@ -76,6 +76,7 @@ _value:
     returned: always
 '''
 
+
 def to_camel_case(snake_str):
     """
     Convert snake_case string to camelCase.
