@@ -207,8 +207,8 @@ You can test these filters using ansible-playbook:
 The filters are implemented in Python and follow Ansible's filter plugin
 conventions:
 
-- **Location:** `plugins/filter/fleet_filters.py` (`fleet_transform_targets`, `to_camel_case`) and `plugins/filter/apt_filters.py` (`apt_version_pin`)
-- **Documentation:** DOCUMENTATION, EXAMPLES, and RETURN sections in the Python module, plus `DOCUMENTATION.yml` for collection integration
+- **Location:** `plugins/filter/fleet_filters.py` (`fleet_transform_targets`), `plugins/filter/to_camel_case.py` (`to_camel_case`) and `plugins/filter/apt_filters.py` (`apt_version_pin`)
+- **Documentation:** DOCUMENTATION, EXAMPLES, and RETURN sections in the Python module
 - **Python Version:** Compatible with Python 3.6+
 - **Dependencies:** No external dependencies required
 - **Unit Tests:** `tests/unit/plugins/filter/test_fleet_filters.py` and `tests/unit/plugins/filter/test_apt_filters.py`
@@ -217,7 +217,6 @@ conventions:
 
 Detailed filter documentation is available in multiple formats:
 
-- **YAML Documentation:** [DOCUMENTATION.yml](DOCUMENTATION.yml) - Structured documentation for the collection
 - **Python Docstrings:** Inline documentation in [fleet_filters.py](fleet_filters.py) and [apt_filters.py](apt_filters.py)
 - **README:** This file provides usage examples and integration guidance
 

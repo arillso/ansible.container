@@ -76,48 +76,6 @@ _value:
     returned: always
 '''
 
-DOCUMENTATION_TO_CAMEL = r'''
----
-name: to_camel_case
-version_added: "1.0.0"
-short_description: Convert snake_case string to camelCase
-description:
-    - Converts a snake_case string to camelCase format.
-    - Useful for transforming Ansible variable names to API-compatible formats.
-    - Preserves the first word in lowercase and capitalizes the first letter of subsequent words.
-options:
-    _input:
-        description:
-            - String in snake_case format to be converted.
-        type: string
-        required: true
-author:
-    - Arillso
-'''
-
-EXAMPLES_TO_CAMEL = r'''
-# Convert a single string
-- name: Transform variable name
-  debug:
-      msg: "{{ 'cluster_selector' | arillso.container.to_camel_case }}"
-  # Returns: clusterSelector
-
-# Use in variable transformation
-- name: Create API payload
-  set_fact:
-      api_field: "{{ field_name | arillso.container.to_camel_case }}"
-  vars:
-      field_name: "match_labels"
-  # Results in: matchLabels
-'''
-
-RETURN_TO_CAMEL = r'''
-_value:
-    description: String converted to camelCase format.
-    type: string
-    returned: always
-'''
-
 
 def to_camel_case(snake_str):
     """
@@ -186,5 +144,4 @@ class FilterModule:
     def filters(self):
         return {
             'fleet_transform_targets': transform_fleet_targets,
-            'to_camel_case': to_camel_case,
         }

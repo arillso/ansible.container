@@ -38,6 +38,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `tasks_from` on them always failed; use `main` with `k3s_role` and
   `k3s_server_init`. Unit tests check that every README Quick Start sets only
   declared options and that every entry point has a task file.
+- **filter plugins**: removed `plugins/filter/DOCUMENTATION.yml`. It was no
+  valid side-car file, so antsibull-docs 2.29 treated it as a filter named
+  `DOCUMENTATION` and rendered an error page for it. The filter docs come from
+  the DOCUMENTATION, EXAMPLES and RETURN blocks in the Python modules.
+- **to_camel_case** filter: the filter moved to its own file
+  `plugins/filter/to_camel_case.py`, because `ansible-doc` and antsibull-docs
+  read only one DOCUMENTATION block per file and showed the
+  `fleet_transform_targets` docs for it.
 
 ## [3.0.1] - 2026-11-21
 
