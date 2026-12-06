@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-06
+
 ### Added
 
 - Every role's `main` entry point carries an `examples` playbook snippet,
