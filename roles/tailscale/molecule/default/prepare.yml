@@ -18,6 +18,15 @@
       tailscale_prepare_chart_repo: "https://pkgs.tailscale.com/helmcharts"
       tailscale_prepare_kubeconfig: /etc/rancher/k3s/k3s.yaml
   tasks:
+      # `package` cannot refresh apt metadata, so the Debian family needs
+      # an explicit cache update before any install. It runs first because
+      # the k3s role already installs packages (arillso.system.facts), and
+      # the cloud image's stale cache points at superseded package versions.
+      - name: Refresh apt cache on the Debian family
+        ansible.builtin.apt:
+            update_cache: true
+        when: ansible_facts['os_family'] == "Debian"
+
       - name: Include k3s role
         ansible.builtin.include_role:
             name: arillso.container.k3s
@@ -33,13 +42,6 @@
         changed_when: false
         environment:
             KUBECONFIG: "{{ tailscale_prepare_kubeconfig }}"
-
-      # `package` cannot refresh apt metadata, so the Debian family needs
-      # an explicit cache update before the install below.
-      - name: Refresh apt cache on the Debian family
-        ansible.builtin.apt:
-            update_cache: true
-        when: ansible_facts['os_family'] == "Debian"
 
       # The tailscale role talks to the API through kubernetes.core and,
       # like the fleet role, does not install the Python client itself.
