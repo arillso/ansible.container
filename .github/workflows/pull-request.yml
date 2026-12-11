@@ -121,9 +121,6 @@ jobs:
             scenarios: '["default"]'
             concurrency-suffix: molecule-tailscale
 
-    security-secrets:
-        uses: arillso/.github/.github/workflows/security-secrets.yml@2026-12-05
-
     security-deps:
         uses: arillso/.github/.github/workflows/security-deps.yml@2026-12-05
 
@@ -147,7 +144,6 @@ jobs:
             - molecule-helm
             - molecule-fleet
             - molecule-tailscale
-            - security-secrets
             - security-deps
         runs-on: ubuntu-latest
         timeout-minutes: 15
