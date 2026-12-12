@@ -55,7 +55,7 @@ and Ansible validates them at runtime. Examples per role are in the guide:
 
 ## Requirements
 
-- Ansible >= 2.18
+- Ansible >= 2.20
 - Python >= 3.12 on the control node
 - The Python `kubernetes` client on hosts that run fleet or tailscale; only
   the helm role installs it

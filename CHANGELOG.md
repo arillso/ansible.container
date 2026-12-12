@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **BREAKING — `arillso.system` dependency floor raised to `>=3.0.0`** in
+  `galaxy.yml` and the Molecule `requirements.yml` files. CI already installs
+  and tests the 3.x line; the old `>=1.0.0` admitted releases this collection
+  is never tested against. Upgrade `arillso.system` to 3.x before upgrading
+  this collection.
+
+### Removed
+
+- **BREAKING — ansible-core 2.18 and 2.19 support**: both branches are end of
+  life. `requires_ansible` in `meta/runtime.yml` is now `">=2.20.0"`, every
+  role's `min_ansible_version` is `"2.20"`, and `README.md`,
+  `CONTRIBUTING.md` and `requirements.txt` state the same floor. The sanity
+  matrix in `pull-request.yml` and `merge.yml` runs the maintained branches
+  `stable-2.20`, `stable-2.21` and `stable-2.22`. Upgrade ansible-core to 2.20
+  or later; the Python floor on the control node stays at 3.12.
+
 ## [3.1.0] - 2026-12-06
 
 ### Added
