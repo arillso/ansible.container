@@ -29,6 +29,9 @@ jobs:
             # renovate: datasource=github-releases depName=python/cpython extractVersion=^v(?<version>3\.\d+)
             python_version: "3.14"
             enable_unit_tests: true
+            # Maintained ansible-core branches only; the floor matches
+            # requires_ansible in meta/runtime.yml.
+            ansible_versions: '["stable-2.20", "stable-2.21", "stable-2.22"]'
 
     molecule-docker:
         # docker (dockerd) and k3s (modprobe/cgroups) need a real kernel,

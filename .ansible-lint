@@ -29,3 +29,9 @@ warn_list:
     - yaml[line-length]
 
 use_default_rules: true
+
+# ansible-lint's built-in list of supported ansible-core versions ends at
+# 2.19, which is end of life; meta-runtime would reject the ">=2.20.0" floor
+# in meta/runtime.yml without this entry.
+supported_ansible_also:
+    - "2.20."
