@@ -22,7 +22,7 @@ permissions:
 
 jobs:
     ci:
-        uses: arillso/.github/.github/workflows/ci-ansible-collection.yml@2026-12-05
+        uses: arillso/.github/.github/workflows/ci-ansible-collection.yml@2026-12-13
         with:
             collection_namespace: arillso
             collection_name: container
@@ -41,7 +41,7 @@ jobs:
         # the matrix is pinned to the single `default` scenario. The
         # concurrency-suffix keeps each role's nested call out of the
         # caller's concurrency group.
-        uses: arillso/.github/.github/workflows/ci-ansible-molecule.yml@2026-12-05
+        uses: arillso/.github/.github/workflows/ci-ansible-molecule.yml@2026-12-13
         with:
             collection_namespace: arillso
             collection_name: container
@@ -53,7 +53,7 @@ jobs:
             concurrency-suffix: molecule-docker
 
     molecule-k3s:
-        uses: arillso/.github/.github/workflows/ci-ansible-molecule.yml@2026-12-05
+        uses: arillso/.github/.github/workflows/ci-ansible-molecule.yml@2026-12-13
         with:
             collection_namespace: arillso
             collection_name: container
@@ -65,7 +65,7 @@ jobs:
             concurrency-suffix: molecule-k3s
 
     molecule-docker-login:
-        uses: arillso/.github/.github/workflows/ci-ansible-molecule.yml@2026-12-05
+        uses: arillso/.github/.github/workflows/ci-ansible-molecule.yml@2026-12-13
         with:
             collection_namespace: arillso
             collection_name: container
@@ -77,7 +77,7 @@ jobs:
             concurrency-suffix: molecule-docker-login
 
     molecule-docker-compose-v2:
-        uses: arillso/.github/.github/workflows/ci-ansible-molecule.yml@2026-12-05
+        uses: arillso/.github/.github/workflows/ci-ansible-molecule.yml@2026-12-13
         with:
             collection_namespace: arillso
             collection_name: container
@@ -89,7 +89,7 @@ jobs:
             concurrency-suffix: molecule-docker-compose-v2
 
     molecule-helm:
-        uses: arillso/.github/.github/workflows/ci-ansible-molecule.yml@2026-12-05
+        uses: arillso/.github/.github/workflows/ci-ansible-molecule.yml@2026-12-13
         with:
             collection_namespace: arillso
             collection_name: container
@@ -101,7 +101,7 @@ jobs:
             concurrency-suffix: molecule-helm
 
     molecule-fleet:
-        uses: arillso/.github/.github/workflows/ci-ansible-molecule.yml@2026-12-05
+        uses: arillso/.github/.github/workflows/ci-ansible-molecule.yml@2026-12-13
         with:
             collection_namespace: arillso
             collection_name: container
@@ -113,7 +113,7 @@ jobs:
             concurrency-suffix: molecule-fleet
 
     molecule-tailscale:
-        uses: arillso/.github/.github/workflows/ci-ansible-molecule.yml@2026-12-05
+        uses: arillso/.github/.github/workflows/ci-ansible-molecule.yml@2026-12-13
         with:
             collection_namespace: arillso
             collection_name: container
@@ -125,7 +125,7 @@ jobs:
             concurrency-suffix: molecule-tailscale
 
     security-deps:
-        uses: arillso/.github/.github/workflows/security-deps.yml@2026-12-05
+        uses: arillso/.github/.github/workflows/security-deps.yml@2026-12-13
 
     # Single required check: runs the secret scan itself and fails when a job in
     # `needs` failed or was cancelled; every job belongs in `needs`. The Claude
@@ -158,10 +158,10 @@ jobs:
 
             - name: Secret scan
               if: always()
-              uses: arillso/.github/actions/secret-scan@2026-12-11
+              uses: arillso/.github/actions/secret-scan@2026-12-13
 
             - name: Evaluate needs
               if: always()
-              uses: arillso/.github/actions/needs-gate@2026-12-11
+              uses: arillso/.github/actions/needs-gate@2026-12-13
               with:
                   needs: ${{ toJSON(needs) }}
