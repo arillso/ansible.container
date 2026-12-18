@@ -1,0 +1,5 @@
+---
+- name: Reload systemd after removing the legacy docker-compose unit
+  become: true
+  ansible.builtin.systemd_service:
+      daemon_reload: true

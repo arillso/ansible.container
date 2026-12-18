@@ -46,10 +46,4 @@
   when:
       - not docker_prune_enabled
       - item.stat.exists
-  register: docker_prune_units_removed
-
-- name: Reload systemd after removing the prune units
-  become: true
-  ansible.builtin.systemd:
-      daemon_reload: true
-  when: docker_prune_units_removed is changed
+  notify: Reload systemd after removing the docker prune units

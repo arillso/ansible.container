@@ -17,13 +17,7 @@
       path: "{{ item }}"
       state: absent
   loop: "{{ ['/etc/systemd/system/docker-compose@.service'] + (docker_compose_v2_legacy_instances.files | map(attribute='path') | list) }}"
-  register: docker_compose_v2_legacy_unit
-
-- name: Reload systemd after removing the legacy unit
-  become: true
-  ansible.builtin.systemd_service:
-      daemon_reload: true
-  when: docker_compose_v2_legacy_unit is changed
+  notify: Reload systemd after removing the legacy docker-compose unit
 
 - name: Create Docker Compose configuration file from template
   become: true

@@ -25,6 +25,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `stable-2.20`, `stable-2.21` and `stable-2.22`. Upgrade ansible-core to 2.20
   or later; the Python floor on the control node stays at 3.12.
 
+### Fixed
+
+- **`docker` and `docker_compose_v2` no longer trip ansible-lint
+  `no-handler` in consuming projects.** The systemd reload after removing the
+  prune units (`docker`) and the legacy `docker-compose@` unit
+  (`docker_compose_v2`) is now a handler instead of a task gated on
+  `is changed`. `no-handler` is no longer skipped in `.ansible-lint`.
+
 ## [3.1.0] - 2026-12-06
 
 ### Added
