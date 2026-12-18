@@ -31,7 +31,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `no-handler` in consuming projects.** The systemd reload after removing the
   prune units (`docker`) and the legacy `docker-compose@` unit
   (`docker_compose_v2`) is now a handler instead of a task gated on
-  `is changed`. `no-handler` is no longer skipped in `.ansible-lint`.
+  `is changed`. Both roles flush it right after the removal, so the reload
+  still runs before the next task. `no-handler` is no longer skipped in
+  `.ansible-lint`.
 
 ## [3.1.0] - 2026-12-06
 

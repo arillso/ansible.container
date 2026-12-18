@@ -54,6 +54,16 @@
 - name: Install the Docker Compose packages
   ansible.builtin.include_tasks: packages.yml
 
+- name: Remove the legacy docker-compose@ unit
+  ansible.builtin.include_tasks: legacy_unit.yml
+  when: docker_compose_v2_compose_enabled | bool
+
+# Reload systemd now, not at the end of the play: if the launch below fails,
+# a deferred handler never runs, and the next run finds the unit already gone
+# and does not notify again.
+- name: Reload systemd before launching the Compose project
+  ansible.builtin.meta: flush_handlers
+
 - name: Manage the Docker Compose project
   ansible.builtin.include_tasks: compose.yml
   when: docker_compose_v2_compose_enabled | bool
