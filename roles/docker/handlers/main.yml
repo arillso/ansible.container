@@ -16,3 +16,8 @@
   ansible.builtin.service:
       name: docker
       enabled: true
+
+- name: Reload systemd after removing the docker prune units
+  become: true
+  ansible.builtin.systemd_service:
+      daemon_reload: true
