@@ -1,0 +1,20 @@
+---
+# Cleanup of the unit files earlier releases installed
+
+# Earlier releases installed a docker-compose@.service template that called
+# the Compose v1 binary and never worked. Remove it and any instance enabled
+# by hand; restarts after a reboot come from `restart:` in the compose file.
+- name: Find enabled legacy docker-compose@ instances
+  ansible.builtin.find:
+      paths: /etc/systemd/system/multi-user.target.wants
+      patterns: "docker-compose@*.service"
+      file_type: link
+  register: docker_compose_v2_legacy_instances
+
+- name: Remove the legacy docker-compose@ template unit and its instances
+  become: true
+  ansible.builtin.file:
+      path: "{{ item }}"
+      state: absent
+  loop: "{{ ['/etc/systemd/system/docker-compose@.service'] + (docker_compose_v2_legacy_instances.files | map(attribute='path') | list) }}"
+  notify: Reload systemd after removing the legacy docker-compose unit
