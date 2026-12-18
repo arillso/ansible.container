@@ -33,7 +33,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`docker_compose_v2`) is now a handler instead of a task gated on
   `is changed`. Both roles flush it right after the removal, so the reload
   still runs before the next task. `no-handler` is no longer skipped in
-  `.ansible-lint`.
+  `.ansible-lint`. The flush also runs handlers the calling play notified
+  before the role, at that point instead of at the end of the play.
+- **`docker_compose_v2` removes the legacy `docker-compose@` unit on every
+  host.** The cleanup only ran when the role managed a Compose project, so
+  hosts that only got the packages kept the broken template unit and its
+  instances.
 
 ## [3.1.0] - 2026-12-06
 

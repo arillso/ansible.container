@@ -54,13 +54,15 @@
 - name: Install the Docker Compose packages
   ansible.builtin.include_tasks: packages.yml
 
+# Not gated on docker_compose_v2_compose_enabled: the broken unit has to go
+# from every host, also from those that only get the packages.
 - name: Remove the legacy docker-compose@ unit
   ansible.builtin.include_tasks: legacy_unit.yml
-  when: docker_compose_v2_compose_enabled | bool
 
 # Reload systemd now, not at the end of the play: if the launch below fails,
 # a deferred handler never runs, and the next run finds the unit already gone
-# and does not notify again.
+# and does not notify again. This also runs any handler the calling play has
+# pending.
 - name: Reload systemd before launching the Compose project
   ansible.builtin.meta: flush_handlers
 
