@@ -71,6 +71,8 @@ the tag runs `tag.yml`, which publishes to Galaxy.
   docker_compose_v2 package pins break their apt/rpm syntax.
   `test_helm_per_host.py` fails on any `run_once` in the fleet, helm, k3s and
   tailscale tasks (every host is its own k3s cluster).
+  `test_fleet_no_log.py` fails when a fleet task loops over GitRepo entries or
+  retrieved token Secrets without `no_log: true`.
   `test_argument_specs_defaults.py` fails when a variable in a role's
   `defaults/main.yml` is missing from the `main` entry point of
   `argument_specs.yml`, is `required`, or carries a different `default:`

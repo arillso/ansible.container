@@ -40,6 +40,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   hosts that only got the packages kept the broken template unit and its
   instances.
 
+### Security
+
+- **`fleet` masks its loops over GitRepo and token credentials.** The tasks
+  that create the GitRepo namespaces, apply the GitRepos and display the
+  GitRepo and `ClusterRegistrationToken` results looped over entries containing
+  `git_token`, `git_ssh_private_key` or the retrieved token Secret without
+  `no_log: true`, so callbacks and job logs could receive the values. Failures
+  of these tasks now report a censored result, and the two display tasks no
+  longer print their message. Rotate the affected credentials after upgrading
+  if your logs or traces are readable by others.
+
 ## [3.1.0] - 2026-12-06
 
 ### Added

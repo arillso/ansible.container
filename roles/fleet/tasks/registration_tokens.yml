@@ -48,6 +48,8 @@
           - "Namespace: {{ item.item.namespace | default(fleet_defaults.namespace) }}"
           - "TTL: {{ item.item.ttl | default('240h') }}"
           - "Secret exists: {{ item.resources | length > 0 }}"
+  # The loop item carries the retrieved Secret, and callbacks receive it.
+  no_log: true
   loop: "{{ fleet_registration_token_secrets.results | default([]) }}"
   when:
       - fleet_registration_token_secrets is defined
