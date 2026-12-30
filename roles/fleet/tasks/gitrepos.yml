@@ -59,6 +59,8 @@
       # never sends, and a plain patch reports changed on every run
       # because of them.
       apply: true
+  # The loop item carries the GitRepo credentials, and callbacks receive it.
+  no_log: true
   loop: "{{ fleet_gitrepos }}"
   when: fleet_gitrepos | length > 0
   register: fleet_gitrepo_results
@@ -69,6 +71,7 @@
 - name: "Display Fleet GitRepo deployment results"
   ansible.builtin.debug:
       msg: "GitRepo '{{ item.item.name }}' in namespace '{{ item.item.namespace | default(fleet_defaults.namespace) }}' - State: {{ fleet_state }}"
+  no_log: true
   loop: "{{ fleet_gitrepo_results.results | default([]) }}"
   when:
       - fleet_gitrepo_results is defined

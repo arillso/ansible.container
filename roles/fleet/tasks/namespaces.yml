@@ -12,6 +12,8 @@
       kind: Namespace
       state: present
       kubeconfig: "{{ fleet_kubeconfig_path }}"
+  # The loop item carries the GitRepo credentials, and callbacks receive it.
+  no_log: true
   loop: "{{ fleet_gitrepos }}"
   when:
       - fleet_enable_gitrepos | bool
